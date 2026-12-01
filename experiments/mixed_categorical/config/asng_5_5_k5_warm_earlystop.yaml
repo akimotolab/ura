@@ -1,0 +1,72 @@
+experiment:
+  optimizer: asng
+
+  seed: 0
+  matrix_seed: 1
+
+  dim_cat: 5
+  dim_cont: 5
+  cat_k: 5
+
+  anisotropy:
+    - identity
+    - RE
+    - RE-illcond
+  mapping:
+    - affine
+    # - tanh
+    # - quad
+    # - exp
+  func_alpha: [128]
+  output_dir: null
+  tb_log_level: null
+
+bilevel_asng:
+  lambda_x: 8
+  lambda_y: null
+  n_omega: null  # warm start: default n_omega = 3 * lambda_x
+
+  mode: equal
+
+  k_selection_method: greedy
+  boltzmann_betamax: 20.0
+  boltzmann_tmax: 20
+
+  alpha: 1.5
+  delta_init: 1.0
+  Delta_max: inf
+
+  Vymin: 1.0e-4
+  Cymax: 1.0e+7
+  Tmin: 10
+
+  cmax: 1
+  tau_thr: 0.7  # early stopping: WRA loop breaks once rank correlation exceeds 0.7
+  pn: 0.05
+  pp: 0.4
+  p_thr: 0.1
+
+  gap_tolerance_x: 1.0e-6
+  gap_tolerance_y: 1.0e-6
+  gap_window_size_x: 50
+  gap_window_size_y: 9999999
+  max_f_calls: 1000000
+  max_iter: 10000000
+  max_iter_lower: 50
+
+  restart: true
+  max_restarts: 9999999999
+
+  reset_all: false  # warm start: keep CMA-ES state across upper-level iterations
+
+  true_upper_min: 0.0
+
+catcma:
+  mode: cat
+  max_f_eval: 1000000
+  true_upper_min: 0.0
+  gap_tolerance: 1.0e-6
+  gap_window_size: 50
+  t_freeze_scale: 5.0
+  restart: true
+  max_restarts: 9999999999

@@ -1,0 +1,38 @@
+[project]
+name = "ura"
+version = "0.2.0"
+description = "Upper-Level Ranking Approximation (URA) for black-box bilevel optimization: continuous, grey-box and mixed-categorical solvers"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.14"
+dependencies = [
+    "numpy>=2.4.4",
+    "pandas>=3.0.1",
+    "scipy>=1.17.1",
+    "torch>=2.9",
+    "tensorboardx>=2.6.4",
+    "pyyaml>=6.0",
+]
+
+[dependency-groups]
+# Plotting and experiment-analysis scripts under experiments/
+dev = [
+    "matplotlib>=3.10.8",
+    "scienceplots>=2.2.0",
+    "tensorboard>=2.20.0",
+    "ruff>=0.15.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ura"]
+
+[tool.ruff]
+line-length = 99
+
+[tool.ruff.lint]
+select = ["W", "I", "F", "E"]
